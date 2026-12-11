@@ -319,11 +319,11 @@ Lines of code, updated on every push to `main`:
 | Language | Files | Lines |
 | --- | ---: | ---: |
 | TypeScript | 1,284 | 146,630 |
-| Rust | 382 | 85,393 |
+| Rust | 382 | 85,417 |
 | Svelte | 456 | 50,013 |
 | JavaScript | 55 | 5,594 |
 | CSS | 7 | 860 |
-| **Total** | **2,184** | **288,490** |
+| **Total** | **2,184** | **288,514** |
 <!-- loc:end -->
 
 Non-blank lines in tracked files, tests included. Translations and generated code left out.
