@@ -1,4 +1,5 @@
 use super::*;
+use std::path::Path;
 
 fn v(text: &str) -> Version {
     Version::parse(text).unwrap()
@@ -134,4 +135,21 @@ fn update_metadata_has_the_fields_the_plugins_update_class_reads() {
     let mut keys: Vec<_> = json.as_object().unwrap().keys().map(String::as_str).collect();
     keys.sort_unstable();
     assert_eq!(keys, ["body", "currentVersion", "date", "rawJson", "rid", "version"]);
+}
+
+#[test]
+fn a_build_in_the_nix_store_offers_no_updates() {
+    assert!(!offers_updates(Path::new("/nix/store/0a1b2c-deadlock-plus-0.15.0/bin/.deadlock-plus-wrapped")));
+}
+
+#[test]
+fn other_installs_offer_updates() {
+    for exe in [
+        "/usr/bin/deadlock-plus",
+        "/tmp/.mount_DeadloAbC123/usr/bin/deadlock-plus",
+        "/nix/storage/deadlock-plus",
+        r"C:\Program Files\Deadlock+\deadlock-plus.exe",
+    ] {
+        assert!(offers_updates(Path::new(exe)), "{exe}");
+    }
 }

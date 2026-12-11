@@ -42,6 +42,12 @@ impl UpdateChannel {
     }
 }
 
+/// A build running from the Nix store is updated by Nix. Tauri marks it as a deb, so the updater plugin would
+/// install a release with `pkexec dpkg -i`: that fails on NixOS and leaves a second copy in `/usr` elsewhere.
+pub fn offers_updates(exe: &std::path::Path) -> bool {
+    !exe.starts_with("/nix/store")
+}
+
 /// The newest offer above `current` among the feeds' answers. Never older than or equal to `current`, so no channel
 /// downgrades: a user who moves to a more stable channel waits for it to catch up. A feed that failed is skipped
 /// while another answered (nightly feeds carry no Linux build); only when all failed is the first error returned.
@@ -114,6 +120,9 @@ pub mod commands {
     #[tauri::command]
     pub async fn check_update(webview: Webview, channel: UpdateChannel) -> Result<Option<UpdateMetadata>, AppError> {
         guarded(async move {
+            if std::env::current_exe().is_ok_and(|exe| !offers_updates(&exe)) {
+                return Ok(None);
+            }
             let current = webview.package_info().version.to_string();
             let current = Version::parse(&current).map_err(AppError::internal)?;
             let answers =

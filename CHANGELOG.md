@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Linux: install Deadlock+ from a Nix flake.
+
 ### Fixed
 
 - The Stats page shows the right subrank and rank progress for Ranked Beta Season 2.
