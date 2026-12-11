@@ -228,7 +228,7 @@ Support is best-effort and mostly untested. macOS is not supported.
 
 - With home-manager, put the same package in `home.packages` instead.
 - Without NixOS, install it with `nix profile add github:deadlock-plus/deadlock-plus`.
-- Updates come through `nix flake update`, or `nix profile upgrade --all` for a profile install. Turn off update checks in Settings > Version.
+- The Nix build never offers in-app updates. Update it with `nix flake update`, or `nix profile upgrade --all` for a profile install.
 - On NixOS, the Server Picker and the Connection page do not work yet.
 - On NixOS, the one-click fix for Live data cannot work. Set `boot.kernel.sysctl."kernel.yama.ptrace_scope" = 0;` instead. That lets any of your programs read each other's memory, not just Deadlock+.
 - Autostart does not work in the Nix build yet.
