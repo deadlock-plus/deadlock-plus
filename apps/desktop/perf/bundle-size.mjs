@@ -9,7 +9,7 @@ import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 
 const demoDir = process.env.DEMO_ID ? `demo-${process.env.DEMO_ID}` : "demo";
 const out = path.resolve(`.svelte-kit/${demoDir}/output/client`);
-const generated = path.resolve(`.svelte-kit/${demoDir}/generated/client-optimized/nodes`);
+const generated = path.resolve(`.svelte-kit/${demoDir}/generated/build/client-optimized/nodes`);
 const manifest = JSON.parse(readFileSync(path.join(out, ".vite/manifest.json"), "utf8"));
 const budgets = JSON.parse(readFileSync(new URL("./budgets.json", import.meta.url), "utf8")).bundle;
 
