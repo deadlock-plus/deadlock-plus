@@ -2,8 +2,18 @@ import { defineConfig } from "vite";
 import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { peers } from "@deadlock-plus/ui/peers";
+// Tauri has no Node.js server for SSR, so adapter-static with an index.html fallback runs the site as an SPA.
+// See https://svelte.dev/docs/kit/single-page-apps and https://v2.tauri.app/start/frontend/sveltekit/
+import adapter from "@sveltejs/adapter-static";
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import process from "node:process";
 const host = process.env.TAURI_DEV_HOST;
+
+// Tauri bundles `build`. A demo build (VITE_DEMO in the process environment) must never land there, nor in
+// the intermediate output `vite preview` serves, so it gets both directories to itself.
+const demo = Boolean(process.env.VITE_DEMO);
+// DEMO_ID gives a demo build its own directories, so two can be built in this folder at the same time.
+const demoDir = process.env.DEMO_ID ? `demo-${process.env.DEMO_ID}` : "demo";
 
 // Dev servers sharing one dep cache re-optimize each other's dependencies, which holds `tauri dev` back
 // at startup. Only `tauri dev` keeps the default directory.
@@ -12,7 +22,19 @@ const cacheDir = process.env.VITE_DEMO ? `node_modules/.vite-demo${demoId}` : un
 
 // https://vite.dev/config/
 export default defineConfig(() => ({
-    plugins: [tailwindcss(), sveltekit()],
+    plugins: [
+        tailwindcss(),
+        sveltekit({
+            preprocess: vitePreprocess(),
+            alias: { $lib: "src/lib" },
+            outDir: demo ? `.svelte-kit/${demoDir}` : ".svelte-kit",
+            adapter: adapter({
+                pages: demo ? `build-${demoDir}` : "build",
+                assets: demo ? `build-${demoDir}` : "build",
+                fallback: "index.html",
+            }),
+        }),
+    ],
 
     cacheDir,
 
@@ -51,7 +73,8 @@ export default defineConfig(() => ({
                 "./src/routes/(app)/+page.svelte",
             ],
         },
-        host: host || "127.0.0.1",
+        // Under SvelteKit 3 an IPv4-only bind leaves every page request waiting on the SSR module runner.
+        host: host || "localhost",
         hmr: host
             ? {
                   protocol: "ws",

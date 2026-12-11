@@ -1,4 +1,5 @@
 import type { BuildView } from "@deadlock-plus/ipc-types/BuildView";
+import type { ReadonlyURLSearchParams } from "$app/state";
 
 export const CORE_ITEMS = 6;
 
@@ -45,8 +46,8 @@ export function pickSelection(keys: readonly string[], wanted: string | null): s
     return keys[0] ?? null;
 }
 
-export function withParam(params: URLSearchParams, key: string, value: string | null): URLSearchParams {
-    const out = new URLSearchParams(params);
+export function withParam(params: ReadonlyURLSearchParams, key: string, value: string | null): URLSearchParams {
+    const out = new URLSearchParams(params.toString());
     if (value === null) out.delete(key);
     else out.set(key, value);
     return out;

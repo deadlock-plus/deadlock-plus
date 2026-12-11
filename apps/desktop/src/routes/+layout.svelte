@@ -43,6 +43,10 @@
             if (type !== "enter") focusPageHeading();
         });
     }
+
+    // Children mount first, so this marks the moment every first-render listener is attached. The page can
+    // paint well before that on a busy machine; the end-to-end tests wait for it before they type or emit.
+    onMount(() => document.documentElement.toggleAttribute("data-mounted", true));
 </script>
 
 {#if isOverlay}

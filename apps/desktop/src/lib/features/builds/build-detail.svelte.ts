@@ -17,6 +17,7 @@ import { chainCost, isInShop, loadShopCatalog, type ShopCatalog, type ShopItem }
 import { gameItem } from "./game-item";
 import { loadLevelTable, netWorthFor, type Level } from "./levels";
 import { LOCAL_ID_LIMIT, viewOfPublished, type MineStatus } from "./my-builds";
+import type { ReadonlyURLSearchParams } from "$app/state";
 
 const ABILITY_POINTS = 1;
 const ABILITY_UNLOCK = 2;
@@ -27,7 +28,7 @@ export type DetailSource = "public" | "local" | "draft";
 
 export type DetailTarget = { source: "public" | "local"; id: number } | { source: "draft"; id: string };
 
-export function parseTarget(params: URLSearchParams): DetailTarget | null {
+export function parseTarget(params: ReadonlyURLSearchParams): DetailTarget | null {
     const source = params.get("source");
     const raw = params.get("id");
     if (source === "draft") return raw ? { source, id: raw } : null;

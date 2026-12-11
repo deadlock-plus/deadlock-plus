@@ -206,9 +206,8 @@
     function navigate(id: string | null) {
         const params = withParam(page.url.searchParams, PARAM, id).toString();
         return goto(params ? `${page.url.pathname}?${params}` : page.url.pathname, {
-            replaceState: id === null,
-            keepFocus: true,
-            noScroll: true,
+            replace: id === null,
+            reset: false,
         });
     }
 

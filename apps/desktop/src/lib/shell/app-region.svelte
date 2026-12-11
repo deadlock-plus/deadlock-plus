@@ -1,5 +1,6 @@
 <script lang="ts" module>
     import { error as logError } from "$lib/core/log";
+    import { errorStack } from "$lib/core/errors";
 
     function describe(value: unknown): string {
         try {
@@ -11,7 +12,8 @@
 
     /** Logs a boundary-caught error. It never leaves a crash marker: the rest of the app kept running. */
     export function logRegionError(error: unknown, name: string): void {
-        const detail = error instanceof Error ? (error.stack ?? `${error.name}: ${error.message}`) : describe(error);
+        const detail =
+            errorStack(error) ?? (error instanceof Error ? `${error.name}: ${error.message}` : describe(error));
         logError(`Region "${name}" failed: ${detail}`).catch(() => {});
     }
 </script>

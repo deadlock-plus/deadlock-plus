@@ -23,7 +23,7 @@ class Onboarding {
             return;
         }
         await this.load();
-        if (!location.pathname.startsWith(ROUTE)) await goto(ROUTE, { replaceState: true });
+        if (!location.pathname.startsWith(ROUTE)) await goto(ROUTE, { replace: true });
     }
 
     async load() {

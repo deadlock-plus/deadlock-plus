@@ -1,8 +1,9 @@
+import type { ReadonlyURLSearchParams } from "$app/state";
 import { slug } from "@deadlock-plus/links";
 
 export type DownloadPlatform = "windows" | "deb" | "appimage";
 
-export function currentRef(url: URL): string | null {
+export function currentRef(url: { searchParams: ReadonlyURLSearchParams }): string | null {
     return slug(url.searchParams.get("ref"));
 }
 

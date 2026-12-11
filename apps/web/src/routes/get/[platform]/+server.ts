@@ -4,7 +4,7 @@ import { loadReleases, type ReleaseCache } from "$lib/server/releases";
 import { downloadClick, isDownloadPlatform } from "$lib/server/visit";
 import type { RequestHandler } from "./$types";
 
-export const GET: RequestHandler = async ({ request, params, platform }) => {
+export const GET: RequestHandler = async ({ request, params, locals: { platform } }) => {
     if (!isDownloadPlatform(params.platform)) error(404, "Not found");
 
     // The global fetch, not the request event's: nothing from the visitor's request reaches GitHub.

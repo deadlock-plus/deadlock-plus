@@ -54,7 +54,7 @@ async function get(path: string, userAgent = BROWSER): Promise<Response> {
     const platform = { env: ENV, cf: { country: "DE" }, ctx: { waitUntil: (p: Promise<unknown>) => pending.push(p) } };
     const request = new Request(`https://deadlockplus.example${path}`, { headers: { "user-agent": userAgent } });
     const name = path.split("?")[0]?.split("/")[2];
-    const response = await GET({ request, params: { platform: name }, platform } as unknown as Event);
+    const response = await GET({ request, params: { platform: name }, locals: { platform } } as unknown as Event);
     await Promise.all(pending);
     return response;
 }

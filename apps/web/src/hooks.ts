@@ -1,4 +1,4 @@
-import type { Reroute } from "@sveltejs/kit";
+import type { Reroute } from "@sveltejs/kit/hooks";
 import { localizedRoute } from "$lib/i18n/routes";
 
 // `/de/features` renders the `/features` route; the layout reads the language back from the address. Only the

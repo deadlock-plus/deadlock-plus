@@ -1,3 +1,4 @@
+import { errorStack } from "$lib/core/errors";
 import { t } from "$lib/core/i18n.svelte";
 
 export interface ReportContext {
@@ -15,8 +16,12 @@ export function errorSummary(error: unknown): string {
     return t("error_page.unknown");
 }
 
+export function errorDetail(error: unknown): string {
+    return errorStack(error) ?? errorSummary(error);
+}
+
 export function errorReport(error: unknown, { route, at = new Date(), status }: ReportContext): string {
-    const stack = error instanceof Error ? error.stack : undefined;
+    const stack = errorStack(error);
     const lines = [errorSummary(error), `Route: ${route}`];
     if (status !== undefined) lines.push(`Status: ${status}`);
     lines.push(`Time: ${at.toISOString()}`);

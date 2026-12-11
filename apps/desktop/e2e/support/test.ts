@@ -105,9 +105,31 @@ export async function settle(page: Page): Promise<void> {
     // Pages fill in from commands and from the public API after their first paint.
     await page.waitForLoadState("networkidle");
     await page.waitForFunction(async () => {
+        if (!document.documentElement.hasAttribute("data-mounted")) return false;
         if (!document.querySelector("main")?.childElementCount) return false;
         await document.fonts.ready;
         // The app has no "busy" marker other than the skeleton's pulse class.
         return [...document.images].every((image) => image.complete) && !document.querySelector(".animate-pulse");
     });
+    // Some state lands with no skeleton in between (an empty list before its rows, a menu before its entries),
+    // so wait for the DOM to go quiet. The cap keeps pages with live clocks from hanging here.
+    await page.evaluate(
+        ({ quietMs, capMs }) =>
+            new Promise<void>((resolve) => {
+                let timer = setTimeout(done, quietMs);
+                const cap = setTimeout(done, capMs);
+                const observer = new MutationObserver(() => {
+                    clearTimeout(timer);
+                    timer = setTimeout(done, quietMs);
+                });
+                observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+                function done() {
+                    observer.disconnect();
+                    clearTimeout(timer);
+                    clearTimeout(cap);
+                    resolve();
+                }
+            }),
+        { quietMs: 300, capMs: 3000 },
+    );
 }

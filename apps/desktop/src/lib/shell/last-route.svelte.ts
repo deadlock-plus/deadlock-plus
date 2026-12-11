@@ -54,7 +54,7 @@ export function useLastRoute() {
         try {
             const target = await savedTarget();
             // Replacing the launch entry keeps Back from landing on the home page that was only a stand-in.
-            if (target) await goto(target, { replaceState: true });
+            if (target) await goto(target, { replace: true });
         } catch {
             // An unreadable route is the same as none: stay on the launch page.
         } finally {

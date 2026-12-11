@@ -5,3 +5,8 @@ packages:
 allowBuilds:
   esbuild: true
   workerd: true
+
+# runed caps its optional kit peer at ^2, so packages/ui would pull in a vulnerable kit 2 copy.
+# Only `runed/kit` touches kit modules, and nothing here imports it.
+overrides:
+  runed>@sveltejs/kit: ^3.5.2

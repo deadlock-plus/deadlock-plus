@@ -6,5 +6,6 @@ import process from "node:process";
 process.env.VITE_DEMO ||= "1";
 process.env.DEMO_ID ||= "perf";
 
-const { build } = await import("vite");
-await build({ logLevel: "error", build: { sourcemap: "hidden" } });
+const { createBuilder } = await import("vite");
+// SvelteKit builds the server and client environments in turn, which only the app builder does; `build()` runs one.
+await (await createBuilder({ logLevel: "error", build: { sourcemap: "hidden" } })).buildApp();

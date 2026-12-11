@@ -1,19 +1,48 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
-  "compilerOptions": {
-    "allowJs": true,
-    "checkJs": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "sourceMap": true,
-    "strict": true,
-    "moduleResolution": "bundler"
-  }
-  // Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
-  // except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
-  //
-  // If you want to overwrite includes/excludes, make sure to copy over the relevant includes/excludes
-  // from the referenced tsconfig.json - TypeScript does not merge them in
+    "extends": "$app/tsconfig",
+    "compilerOptions": {
+        "allowJs": true,
+        "checkJs": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "sourceMap": true,
+        "strict": true,
+        "moduleResolution": "bundler",
+        "paths": {
+            "@lucide/svelte": ["./node_modules/@lucide/svelte"],
+            "@lucide/svelte/*": ["./node_modules/@lucide/svelte/*"],
+            "bits-ui": ["./node_modules/bits-ui"],
+            "bits-ui/*": ["./node_modules/bits-ui/*"],
+            "clsx": ["./node_modules/clsx"],
+            "clsx/*": ["./node_modules/clsx/*"],
+            "svelte": ["./node_modules/svelte"],
+            "svelte/*": ["./node_modules/svelte/*"],
+            "tailwind-merge": ["./node_modules/tailwind-merge"],
+            "tailwind-merge/*": ["./node_modules/tailwind-merge/*"],
+            "tailwind-variants": ["./node_modules/tailwind-variants"],
+            "tailwind-variants/*": ["./node_modules/tailwind-variants/*"],
+            "tailwindcss": ["./node_modules/tailwindcss"],
+            "tailwindcss/*": ["./node_modules/tailwindcss/*"],
+            "tw-animate-css": ["./node_modules/tw-animate-css"],
+            "tw-animate-css/*": ["./node_modules/tw-animate-css/*"],
+            "@lucide/svelte/icons/*": ["./node_modules/@lucide/svelte/dist/icons/*"],
+            "vitest": ["./node_modules/vitest"],
+            "$lib": ["./src/lib"],
+            "$lib/*": ["./src/lib/*"]
+        }
+    },
+    "include": [
+        "src",
+        "vite.config.js",
+        "../../packages/build-layout/src/**/*.ts",
+        "../../packages/deadlock-api/src/**/*.ts",
+        "../../packages/demo/src/**/*.ts",
+        "../../packages/game-ui/src/**/*.ts",
+        "../../packages/match/src/**/*.ts",
+        "../../packages/stats/src/**/*.ts",
+        "../../packages/ui/src/**/*.ts"
+    ],
+    "exclude": ["src/service-worker"]
 }

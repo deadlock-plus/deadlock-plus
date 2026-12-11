@@ -7,11 +7,12 @@ import { parseTarget, pickLocal } from "../build-detail.svelte";
 import { LOCAL_ID_LIMIT, type MineRow } from "../my-builds";
 import { fitEverywhere } from "./row-ops";
 import type { EditOrigin } from "./session";
+import type { ReadonlyURLSearchParams } from "$app/state";
 
 export type EditTarget =
     { source: "draft"; id: string } | { source: "local" | "public"; id: number } | { source: "new"; heroId: number };
 
-export function parseEditTarget(params: URLSearchParams): EditTarget | null {
+export function parseEditTarget(params: ReadonlyURLSearchParams): EditTarget | null {
     const hero = params.get("new");
     if (hero !== null) {
         if (!/^\d+$/.test(hero)) return null;

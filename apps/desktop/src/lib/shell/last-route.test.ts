@@ -173,7 +173,7 @@ describe("routeToRestore", () => {
     });
 
     it("restores a dynamic route that matches a pattern", () => {
-        const dynamic = new Set(["/", "/match-history/[id]", "/settings/[category=category]", "/docs/[...rest]"]);
+        const dynamic = new Set(["/", "/match-history/[id]", "/settings/[category]", "/docs/[...rest]"]);
         const input = { ...base, known: dynamic };
         expect(routeToRestore({ ...input, stored: "/match-history/123?tab=x" })).toBe("/match-history/123?tab=x");
         expect(routeToRestore({ ...input, stored: "/settings/general" })).toBe("/settings/general");
