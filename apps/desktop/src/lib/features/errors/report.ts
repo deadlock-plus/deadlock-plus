@@ -15,8 +15,19 @@ export function errorSummary(error: unknown): string {
     return t("error_page.unknown");
 }
 
+/** The stack of an Error, or the one `handleError` copied onto the error SvelteKit hands a boundary. */
+export function errorStack(error: unknown): string | undefined {
+    if (error instanceof Error) return error.stack;
+    if (error && typeof error === "object" && "stack" in error && typeof error.stack === "string") return error.stack;
+    return undefined;
+}
+
+export function errorDetail(error: unknown): string {
+    return errorStack(error) ?? errorSummary(error);
+}
+
 export function errorReport(error: unknown, { route, at = new Date(), status }: ReportContext): string {
-    const stack = error instanceof Error ? error.stack : undefined;
+    const stack = errorStack(error);
     const lines = [errorSummary(error), `Route: ${route}`];
     if (status !== undefined) lines.push(`Status: ${status}`);
     lines.push(`Time: ${at.toISOString()}`);

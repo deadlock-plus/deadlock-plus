@@ -2,6 +2,7 @@
     import { onMount } from "svelte";
     import type { OverlayPosition } from "@deadlock-plus/ipc-types/OverlayPosition";
     import { error } from "$lib/core/log";
+    import { errorDetail } from "$lib/features/errors/report";
     import { announceReady, onOverlayPosition, onOverlayToast } from "../api";
     import { NO_TOASTS, cornerPosition, createToastQueue, parseToast, stackOrder, type OverlayToasts } from "../toasts";
     import OverlayCard from "./overlay-card.svelte";
@@ -26,7 +27,7 @@
     let queue: ReturnType<typeof createToastQueue> | undefined;
 
     function cardFailed(e: unknown, id: string) {
-        void error(`overlay toast ${id} failed to render: ${e instanceof Error ? e.message : String(e)}`);
+        void error(`overlay toast ${id} failed to render: ${errorDetail(e)}`);
         queue?.remove(id);
     }
 

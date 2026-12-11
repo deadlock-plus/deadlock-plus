@@ -73,6 +73,15 @@ describe("logRegionError", () => {
         expect(line).toContain(failure.stack!.split("\n")[1].trim());
     });
 
+    it("logs the stack SvelteKit keeps on the error it hands the boundary", () => {
+        logRegionError(
+            { status: 500, message: "Internal Error", stack: "Error: render broke\n    at page.svelte:3:1" },
+            "page",
+        );
+        const line = vi.mocked(error).mock.calls[0][0];
+        expect(line).toBe('Region "page" failed: Error: render broke\n    at page.svelte:3:1');
+    });
+
     it("logs a thrown non-Error value", () => {
         logRegionError({ code: "common.internal" }, "decor");
         expect(vi.mocked(error).mock.calls[0][0]).toMatch(/decor.*common\.internal/);
