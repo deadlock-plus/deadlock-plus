@@ -1,5 +1,5 @@
 import type { ClientInit, HandleClientError } from "@sveltejs/kit/hooks";
-import { errorStack } from "$lib/features/errors/report";
+import { errorStack } from "$lib/core/errors";
 
 export const init: ClientInit = async () => {
     // The branch is a build-time constant, so a normal build drops the demo code and its scenarios.

@@ -9,6 +9,13 @@ function isAppError(value: unknown): value is AppError {
     return typeof value === "object" && value !== null && typeof (value as { code?: unknown }).code === "string";
 }
 
+/** The stack of an Error, or the one `handleError` copied onto the error SvelteKit hands a boundary. */
+export function errorStack(error: unknown): string | undefined {
+    if (error instanceof Error) return error.stack;
+    if (error && typeof error === "object" && "stack" in error && typeof error.stack === "string") return error.stack;
+    return undefined;
+}
+
 /** The code a failed command answered with, for the callers that treat one failure as a state of its own. */
 export function errorCode(error: unknown): string | null {
     return isAppError(error) ? error.code : null;

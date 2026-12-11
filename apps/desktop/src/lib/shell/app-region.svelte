@@ -1,6 +1,6 @@
 <script lang="ts" module>
     import { error as logError } from "$lib/core/log";
-    import { errorStack } from "$lib/features/errors/report";
+    import { errorStack } from "$lib/core/errors";
 
     function describe(value: unknown): string {
         try {

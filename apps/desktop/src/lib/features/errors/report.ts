@@ -1,3 +1,4 @@
+import { errorStack } from "$lib/core/errors";
 import { t } from "$lib/core/i18n.svelte";
 
 export interface ReportContext {
@@ -13,13 +14,6 @@ export function errorSummary(error: unknown): string {
         if (typeof message === "string" && message) return message;
     }
     return t("error_page.unknown");
-}
-
-/** The stack of an Error, or the one `handleError` copied onto the error SvelteKit hands a boundary. */
-export function errorStack(error: unknown): string | undefined {
-    if (error instanceof Error) return error.stack;
-    if (error && typeof error === "object" && "stack" in error && typeof error.stack === "string") return error.stack;
-    return undefined;
 }
 
 export function errorDetail(error: unknown): string {

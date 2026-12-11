@@ -5,7 +5,7 @@
     import Sidebar from "$lib/shell/sidebar.svelte";
     import ErrorPanel from "$lib/features/errors/components/error-panel.svelte";
     import { error } from "$lib/core/log";
-    import { errorStack } from "$lib/features/errors/report";
+    import { errorStack } from "$lib/core/errors";
 
     // Only unexpected errors carry a stack. `handleError` leaves logging to whoever shows the error, and here
     // that is this page.
