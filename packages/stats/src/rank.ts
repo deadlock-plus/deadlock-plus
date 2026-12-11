@@ -15,6 +15,8 @@ export interface BadgeParts {
 }
 
 const UNIT = 1000;
+/** Ranked Beta Season 2's start (`/v1/assets/ranked-seasons`), when every rank was reset and rescaled. */
+export const SEASON_START_S = 1_793_908_800;
 const SUBRANKS_PER_TIER = 6;
 const LAST_SUBRANK_SPAN = 1500;
 export const TIER_POINTS = UNIT * (SUBRANKS_PER_TIER - 1) + LAST_SUBRANK_SPAN;
@@ -198,18 +200,19 @@ export interface ProgressPoint extends RankPoint {
 }
 
 // The API only reports the final progress of the latest match, so earlier values are rebuilt by
-// undoing each later match's delta.
+// undoing each later match's delta. No delta covers the season reset, so the rebuild stops there.
 export function progressSeries(track: RankPoint[], info: RankInfo): ProgressPoint[] {
     if (track.length === 0) return [];
     const found = track.findIndex((p) => p.matchId === info.lastMatchId);
     const end = found === -1 ? track.length - 1 : found;
-    const out: ProgressPoint[] = new Array(end + 1);
+    const seasonStart = track[end].startTime >= SEASON_START_S ? SEASON_START_S : -Infinity;
+    const out: ProgressPoint[] = [];
     let flat = info.finalFlat;
-    for (let i = end; i >= 0; i--) {
-        out[i] = { ...track[i], flat };
+    for (let i = end; i >= 0 && track[i].startTime >= seasonStart; i--) {
+        out.push({ ...track[i], flat });
         flat -= track[i].delta ?? 0;
     }
-    return out;
+    return out.reverse();
 }
 
 export interface RankChange {
