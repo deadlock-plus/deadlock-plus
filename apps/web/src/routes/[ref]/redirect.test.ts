@@ -10,7 +10,7 @@ type Event = Parameters<typeof GET>[0];
 async function get(ref: string, stored?: string): Promise<Response> {
     const request = new Request(`https://deadlockplus.example/${ref}`);
     const platform = stored === undefined ? undefined : { env: { TRANSPARENCY: { get: async () => stored } } };
-    return GET({ request, params: { ref }, platform } as unknown as Event);
+    return GET({ request, params: { ref }, locals: { platform } } as unknown as Event);
 }
 
 function topLevel(folder: string): string[] {

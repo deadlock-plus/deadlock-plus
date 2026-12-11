@@ -1,6 +1,8 @@
+import type { ReadonlyURLSearchParams } from "$app/state";
+
 export type BuildsTab = "public" | "mine";
 
-export function buildsTab(params: URLSearchParams): BuildsTab {
+export function buildsTab(params: ReadonlyURLSearchParams): BuildsTab {
     return params.get("tab") === "mine" ? "mine" : "public";
 }
 

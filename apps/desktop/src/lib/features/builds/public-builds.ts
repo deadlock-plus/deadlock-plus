@@ -10,6 +10,7 @@ import type {
 import type { BuildView } from "@deadlock-plus/ipc-types/BuildView";
 import type { LiveMatch } from "@deadlock-plus/ipc-types/LiveMatch";
 import type { LivePlayer } from "@deadlock-plus/ipc-types/LivePlayer";
+import type { ReadonlyURLSearchParams } from "$app/state";
 
 /** `popular` mirrors the game's Build Browser: this week's top builds, then the newest. */
 export type PublicSort = "popular" | "weekly" | "favorites" | "updated" | "published" | "versions";
@@ -164,7 +165,7 @@ const id = (raw: string | null): number | null => {
     return Number.isSafeInteger(n) ? n : null;
 };
 
-export function filtersFromParams(params: URLSearchParams): BrowserFilters {
+export function filtersFromParams(params: ReadonlyURLSearchParams): BrowserFilters {
     const sort = params.get("sort") as PublicSort | null;
     const within = params.get("updated") as UpdatedWithin | null;
     const lang = params.get("lang");
@@ -180,8 +181,8 @@ export function filtersFromParams(params: URLSearchParams): BrowserFilters {
 }
 
 /** Writes non-default filters over `params`; every other parameter, such as `hero`, is kept. */
-export function filtersToParams(filters: BrowserFilters, params: URLSearchParams): URLSearchParams {
-    const out = new URLSearchParams(params);
+export function filtersToParams(filters: BrowserFilters, params: ReadonlyURLSearchParams): URLSearchParams {
+    const out = new URLSearchParams(params.toString());
     const set = (key: string, value: string | null) => (value === null ? out.delete(key) : out.set(key, value));
     set("sort", filters.sort === DEFAULT_FILTERS.sort ? null : filters.sort);
     set("updated", filters.within === DEFAULT_FILTERS.within ? null : filters.within);
@@ -225,7 +226,7 @@ export function publicBuildsPlan(request: PublicBuildsRequest): PublicBuildsPlan
 }
 
 /** `?hero=<id>` from a hero page's link. */
-export function heroParam(params: URLSearchParams): number | null {
+export function heroParam(params: ReadonlyURLSearchParams): number | null {
     const raw = params.get("hero");
     if (raw === null || !/^\d+$/.test(raw)) return null;
     const id = Number(raw);

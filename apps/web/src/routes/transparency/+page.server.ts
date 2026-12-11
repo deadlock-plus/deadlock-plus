@@ -2,8 +2,8 @@ import { costRows, loadCosts, monthlyTotal, totalSpent } from "@deadlock-plus/co
 import { loadStats, type Stats } from "$lib/server/transparency/stats";
 import type { PageServerLoad } from "./$types";
 
-export const load: PageServerLoad = async ({ platform }) => {
-    // `platform` is absent under `vite dev`, where the page shows its empty states.
+export const load: PageServerLoad = async ({ locals: { platform } }) => {
+    // wrangler.kit.toml binds no store, so `vite dev` shows the empty states.
     const store = platform?.env.TRANSPARENCY;
     if (!store) return { stats: {} as Stats, costs: null };
 

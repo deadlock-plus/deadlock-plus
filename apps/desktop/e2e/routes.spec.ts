@@ -7,7 +7,7 @@ import { expect, settle, test } from "./support/test";
 test.use({ userAgent: WINDOWS_UA });
 
 const MATCH_DETAIL = "/match-history/[id]";
-const SETTINGS = "/settings/[category=category]";
+const SETTINGS = "/settings/[category]";
 
 const patterns = routePatterns();
 const categories = settingsCategories();

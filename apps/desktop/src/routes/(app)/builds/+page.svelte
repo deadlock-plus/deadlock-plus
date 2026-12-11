@@ -24,9 +24,8 @@
         const params = withParam(page.url.searchParams, "tab", value === "mine" ? "mine" : null);
         const query = params.toString();
         void goto(`${page.url.pathname}${query ? `?${query}` : ""}`, {
-            replaceState: true,
-            keepFocus: true,
-            noScroll: true,
+            replace: true,
+            reset: false,
         });
     }
 </script>

@@ -1,6 +1,8 @@
 {
-    "extends": "./.svelte-kit/tsconfig.json",
+    "extends": "$app/tsconfig",
     "compilerOptions": {
+        "allowJs": false,
+        "checkJs": false,
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
         "resolveJsonModule": true,
@@ -9,6 +11,36 @@
         "strict": true,
         "noUncheckedIndexedAccess": true,
         "moduleResolution": "bundler",
-        "types": ["@cloudflare/workers-types"]
-    }
+        "types": ["$app/types", "@cloudflare/workers-types"],
+        "paths": {
+            "@lucide/svelte": ["./node_modules/@lucide/svelte"],
+            "@lucide/svelte/*": ["./node_modules/@lucide/svelte/*"],
+            "bits-ui": ["./node_modules/bits-ui"],
+            "bits-ui/*": ["./node_modules/bits-ui/*"],
+            "clsx": ["./node_modules/clsx"],
+            "clsx/*": ["./node_modules/clsx/*"],
+            "svelte": ["./node_modules/svelte"],
+            "svelte/*": ["./node_modules/svelte/*"],
+            "tailwind-merge": ["./node_modules/tailwind-merge"],
+            "tailwind-merge/*": ["./node_modules/tailwind-merge/*"],
+            "tailwind-variants": ["./node_modules/tailwind-variants"],
+            "tailwind-variants/*": ["./node_modules/tailwind-variants/*"],
+            "tailwindcss": ["./node_modules/tailwindcss"],
+            "tailwindcss/*": ["./node_modules/tailwindcss/*"],
+            "tw-animate-css": ["./node_modules/tw-animate-css"],
+            "tw-animate-css/*": ["./node_modules/tw-animate-css/*"],
+            "@lucide/svelte/icons/*": ["./node_modules/@lucide/svelte/dist/icons/*"],
+            "vitest": ["./node_modules/vitest"],
+            "$lib": ["./src/lib"],
+            "$lib/*": ["./src/lib/*"]
+        }
+    },
+    "include": [
+        "src",
+        "vite.config.ts",
+        "../../packages/links/src/**/*.ts",
+        "../../packages/analytics/src/**/*.ts",
+        "../../packages/costs/src/**/*.ts"
+    ],
+    "exclude": ["src/service-worker"]
 }

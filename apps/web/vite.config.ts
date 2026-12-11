@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { peers } from "@deadlock-plus/ui/peers";
+import adapter from "@sveltejs/adapter-cloudflare";
 import { sveltekit } from "@sveltejs/kit/vite";
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import tailwindcss from "@tailwindcss/vite";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
@@ -27,7 +29,15 @@ function englishNamespaces(): Plugin {
 }
 
 export default defineConfig({
-    plugins: [englishNamespaces(), tailwindcss(), sveltekit()],
+    plugins: [
+        englishNamespaces(),
+        tailwindcss(),
+        sveltekit({
+            preprocess: vitePreprocess(),
+            alias: { $lib: "src/lib" },
+            adapter: adapter({ config: "wrangler.kit.toml" }),
+        }),
+    ],
     resolve: { dedupe: peers },
     // SvelteKit limits the dev server to this app's folders; the shared fonts, theme and catalogs live outside them.
     server: { fs: { allow: ["../../packages", "../../locales"] } },

@@ -11,7 +11,7 @@ type Event = Parameters<typeof GET>[0];
 async function get(ref: string | undefined, platform?: unknown): Promise<Response> {
     const path = ref === undefined ? "/discord" : `/discord/${ref}`;
     const request = new Request(`https://deadlockplus.example${path}`, { headers: { "user-agent": BROWSER } });
-    return GET({ request, params: { ref }, platform } as unknown as Event);
+    return GET({ request, params: { ref }, locals: { platform } } as unknown as Event);
 }
 
 beforeEach(() => resetLinks());

@@ -7,6 +7,7 @@ import type { LocalBuild } from "@deadlock-plus/ipc-types/LocalBuild";
 import type { QueuedSaveView } from "@deadlock-plus/ipc-types/QueuedSaveView";
 import type { SaveRequest } from "@deadlock-plus/ipc-types/SaveRequest";
 import type { WinRate } from "./public-builds";
+import type { ReadonlyURLSearchParams } from "$app/state";
 
 /** Ids below this are local builds; the GC hands out ids above it on Publish. */
 export const LOCAL_ID_LIMIT = 1000;
@@ -281,7 +282,7 @@ const paramId = (raw: string | null): number | null => {
 const oneOf = <T extends string>(raw: string | null, values: readonly T[], fallback: T): T =>
     raw !== null && (values as readonly string[]).includes(raw) ? (raw as T) : fallback;
 
-export function mineFiltersFromParams(params: URLSearchParams): MineFilters {
+export function mineFiltersFromParams(params: ReadonlyURLSearchParams): MineFilters {
     const get = (key: keyof MineFilters) => params.get(MINE_PARAMS[key]);
     const d = DEFAULT_MINE_FILTERS;
     return {
@@ -297,8 +298,8 @@ export function mineFiltersFromParams(params: URLSearchParams): MineFilters {
 }
 
 /** Writes non-default filters over `params`; every other parameter is kept. */
-export function mineFiltersToParams(filters: MineFilters, params: URLSearchParams): URLSearchParams {
-    const out = new URLSearchParams(params);
+export function mineFiltersToParams(filters: MineFilters, params: ReadonlyURLSearchParams): URLSearchParams {
+    const out = new URLSearchParams(params.toString());
     const d = DEFAULT_MINE_FILTERS;
     const set = (key: keyof MineFilters, value: string | null) =>
         value === null ? out.delete(MINE_PARAMS[key]) : out.set(MINE_PARAMS[key], value);

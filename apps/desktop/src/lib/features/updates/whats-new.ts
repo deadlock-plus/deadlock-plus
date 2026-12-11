@@ -1,4 +1,5 @@
 import { compareVersions, type ChangelogEntry } from "./changelog";
+import type { ReadonlyURLSearchParams } from "$app/state";
 
 export const WHATS_NEW_ROUTE = "/whats-new";
 export const WHATS_NEW_UPDATE_ROUTE = `${WHATS_NEW_ROUTE}?from=update`;
@@ -33,7 +34,7 @@ export function notesVisit(markSeen: () => void): { rendered(): void; left(): vo
     };
 }
 
-export function isForcedExit(params: URLSearchParams): boolean {
+export function isForcedExit(params: ReadonlyURLSearchParams): boolean {
     return params.get("from") === "update";
 }
 

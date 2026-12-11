@@ -29,7 +29,7 @@ const PARAMS = {
     "/builds/view": ["/builds/view?source=local&id=3"],
     "/builds/edit": ["/builds/edit?source=public&id=402117"],
     "/match-history/[id]": ["/match-history/990000056"],
-    "/settings/[category=category]": [...settingsCategories(), "discord"].map((id) => `/settings/${id}`),
+    "/settings/[category]": [...settingsCategories(), "discord"].map((id) => `/settings/${id}`),
 };
 const SKIPPED = new Set(["/onboarding"]);
 

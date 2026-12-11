@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { dev } from "$app/environment";
+import { dev } from "$app/env";
 
 // The page only exists so `scripts/og.mjs` can photograph it from the dev server.
 export function load() {

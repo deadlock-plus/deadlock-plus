@@ -10,7 +10,7 @@ function get(stored: Record<string, string> | undefined): Promise<Response> {
         stored === undefined
             ? undefined
             : { env: { TRANSPARENCY: { get: async (key: string) => stored[key] ?? null } } };
-    return Promise.resolve(GET({ platform } as unknown as Event));
+    return Promise.resolve(GET({ locals: { platform } } as unknown as Event));
 }
 
 describe("GET /announcements.json", () => {
