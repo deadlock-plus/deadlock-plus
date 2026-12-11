@@ -105,6 +105,7 @@ export async function settle(page: Page): Promise<void> {
     // Pages fill in from commands and from the public API after their first paint.
     await page.waitForLoadState("networkidle");
     await page.waitForFunction(async () => {
+        if (!document.documentElement.hasAttribute("data-mounted")) return false;
         if (!document.querySelector("main")?.childElementCount) return false;
         await document.fonts.ready;
         // The app has no "busy" marker other than the skeleton's pulse class.
