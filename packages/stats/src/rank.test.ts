@@ -6,6 +6,7 @@ import {
     progressSeries,
     rankChanges,
     rankTrack,
+    SEASON_START_S,
     standing,
     subrankAt,
     windowStats,
@@ -290,6 +291,28 @@ describe("progressSeries", () => {
         ]);
         const s = progressSeries(track, info({ lastMatchId: 1, finalFlat: 5000 }));
         expect(s.map((p) => p.matchId)).toEqual([1]);
+    });
+
+    it("starts at the season reset when the latest match is from the current season", () => {
+        const track = rankTrack([
+            match({ matchId: 1, startTime: SEASON_START_S - 100, rankBadge: 86, rankDelta: 300 }),
+            match({ matchId: 2, startTime: SEASON_START_S + 100, rankBadge: 84, rankDelta: 350 }),
+            match({ matchId: 3, startTime: SEASON_START_S + 200, rankBadge: 84, rankDelta: 350 }),
+        ]);
+        const s = progressSeries(track, info({ lastMatchId: 3, finalFlat: 47000 }));
+        expect(s.map((p) => [p.matchId, p.flat])).toEqual([
+            [2, 46650],
+            [3, 47000],
+        ]);
+        expect(rankChanges(s)).toEqual([]);
+    });
+
+    it("keeps an earlier season whole when the latest match is from it", () => {
+        const track = rankTrack([
+            match({ matchId: 1, startTime: SEASON_START_S - 200, rankBadge: 86, rankDelta: 300 }),
+            match({ matchId: 2, startTime: SEASON_START_S - 100, rankBadge: 86, rankDelta: 300 }),
+        ]);
+        expect(progressSeries(track, info({ lastMatchId: 2, finalFlat: 54000 })).map((p) => p.matchId)).toEqual([1, 2]);
     });
 
     it("uses the last point when the API's latest match is not in the history", () => {

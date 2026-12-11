@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The Stats page shows the right subrank and rank progress for Ranked Beta Season 2.
 - Next win, next loss and the climb outlook use the 350 points a match now pays.
 - The Linux AppImage no longer opens a blank window on newer graphics drivers, such as Mesa 26.
+- After a win that ranks you up, the Stats page's rank estimate refills your demotion shields.
+- The Stats page's Progress chart starts at the Season 2 reset, so it no longer shows the reset as a demotion.
 
 ## [0.15.0] - 2026-10-29
 

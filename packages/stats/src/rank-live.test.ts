@@ -86,6 +86,34 @@ describe("projectRank", () => {
         expect(p.modelled).toBe(2);
     });
 
+    it("refills one shield when a modelled win reaches the next subrank", () => {
+        // 8400 + 350 = 8750: 250 into tier 2 sub 3, so the loss after it is absorbed, not a demotion.
+        const rows = [match(), prov({ matchId: 2 }), prov({ matchId: 3, startTime: 3000, outcome: "loss" })];
+        const p = projectRank(rows, info({ finalFlat: 8400, shieldsLeft: 0 }))!;
+        expect(p.track.at(-1)).toMatchObject({ delta: -250, demotionProtected: true });
+        expect(p.info.shieldsLeft).toBe(0);
+    });
+
+    it("refills three shields when a modelled win reaches a new badge", () => {
+        const p = projectRank([match(), prov({ matchId: 2 })], info({ badge: 26, finalFlat: 12900, shieldsLeft: 0 }))!;
+        expect(p.info.badge).toBe(31);
+        expect(p.info.shieldsLeft).toBe(3);
+    });
+
+    it("gives no shields from Phantom 1 up", () => {
+        const rows = [match(), prov({ matchId: 2 }), prov({ matchId: 3, startTime: 3000, outcome: "loss" })];
+        const p = projectRank(rows, info({ badge: 86, finalFlat: 51900, shieldsLeft: 1 }))!;
+        expect(p.track[1]).toMatchObject({ delta: 350 });
+        expect(p.track.at(-1)).toMatchObject({ delta: -350, demotionProtected: false });
+        expect(p.info.shieldsLeft).toBe(0);
+    });
+
+    it("keeps the shield count while a modelled win stays inside the subrank", () => {
+        const p = projectRank([match(), prov({ matchId: 2 })], info({ finalFlat: 7600, shieldsLeft: 0 }))!;
+        expect(p.info.finalFlat).toBe(7950);
+        expect(p.info.shieldsLeft).toBe(0);
+    });
+
     it("names the modelled badge from the modelled progress", () => {
         const p = projectRank([match(), prov({ matchId: 2 })], info({ finalFlat: 8300 }))!;
         expect(p.info.finalFlat).toBe(8650);
