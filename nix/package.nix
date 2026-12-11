@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     );
   };
 
-  cargoHash = "sha256-zGg/EllgJoDrEG3lrX3/pOc5fNVEyMifQ3b+KCEOJXI=";
+  cargoHash = "sha256-zyyEcUiveHS61xcsHqt3zCm2qIvl/9rA2TOZp4RTpko=";
 
   pnpmWorkspaces = [ "deadlock-plus..." ];
   pnpmDeps = fetchPnpmDeps {
@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       ;
     pnpm = pnpm_11;
     fetcherVersion = 5;
-    hash = "sha256-kdYwHSXGqY/5smixRlD/J4ZOP261jiKpeOuz17tLo0Y=";
+    hash = "sha256-ia4zw8xDHa4HvEK7bcHp1wjpB5WdqpDcwZdVuwNln8Y=";
   };
 
   nativeBuildInputs = [
