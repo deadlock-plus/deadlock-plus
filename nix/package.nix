@@ -87,10 +87,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # The Vulkan frame layer needs a zig build against glibc 2.31 to load in Steam's runtime container, so it is
   # left out: null removes the deb's extra files entry, since Tauri merges --config as a JSON merge patch.
-  # Updates come from Nix, not from signed updater bundles.
+  # Updates come from Nix, not from signed updater bundles. The before-bundle hook fetches the AppImage
+  # tooling, which the sandbox has no network for and this deb-only build never uses.
   tauriBuildFlags = [
     "--config"
     (builtins.toJSON {
+      build.beforeBundleCommand = null;
       bundle = {
         createUpdaterArtifacts = false;
         linux.deb.files = null;
