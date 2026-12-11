@@ -3,6 +3,7 @@ import {
     gainForWin,
     lossOutcome,
     rankTrack,
+    shieldsOnReaching,
     STREET_BRAWL,
     subrankAt,
     winStreak,
@@ -46,6 +47,7 @@ export function projectRank(matches: Match[], info: RankInfo | null, topTier?: n
     let streak = winStreak(confirmed);
     const points: RankPoint[] = [];
     for (const m of pending) {
+        const from = subrankAt(flat).start;
         let delta: number | null = null;
         let shielded = false;
         if (m.outcome === "win") {
@@ -59,6 +61,8 @@ export function projectRank(matches: Match[], info: RankInfo | null, topTier?: n
             streak = 0;
         }
         flat = Math.max(0, flat + (delta ?? 0));
+        const reached = subrankAt(flat);
+        if (m.outcome === "win" && reached.start > from) shields = shieldsOnReaching(reached);
         points.push({
             matchId: m.matchId,
             heroId: m.heroId,

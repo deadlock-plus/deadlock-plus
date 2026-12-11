@@ -124,6 +124,17 @@ export interface LossOutcome {
     demotes: boolean;
 }
 
+// Reaching a new badge grants 3 shields and a new subrank 1. From Phantom 1 there are none. These are
+// Season 2's `badge_shields`, `sub_rank_shields` and `rank_end` in `/v1/assets/ranked-seasons`.
+const BADGE_SHIELDS = 3;
+const SUBRANK_SHIELDS = 1;
+const SHIELDLESS_FROM_BADGE = 91;
+
+export function shieldsOnReaching(sr: Subrank): number {
+    if (sr.tier * 10 + sr.sub >= SHIELDLESS_FROM_BADGE) return 0;
+    return sr.sub === 1 ? BADGE_SHIELDS : SUBRANK_SHIELDS;
+}
+
 // A loss costs 350. Below 350 progress a shield absorbs the rest: you lose only what you have.
 // Without a shield the full 350 applies and the badge drops.
 export function lossOutcome(within: number, shields: number): LossOutcome {
