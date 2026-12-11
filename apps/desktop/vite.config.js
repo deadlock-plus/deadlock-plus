@@ -73,7 +73,8 @@ export default defineConfig(() => ({
                 "./src/routes/(app)/+page.svelte",
             ],
         },
-        host: host || "127.0.0.1",
+        // Under SvelteKit 3 an IPv4-only bind leaves every page request waiting on the SSR module runner.
+        host: host || "localhost",
         hmr: host
             ? {
                   protocol: "ws",
